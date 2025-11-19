@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Chuyển Hóa Hemoglobin & Vàng Da (50 Câu)</title>
+    <style>
+        /* CSS tương tự các phiên bản trước */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            padding: 20px;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            text-align: center;
+            color: #008080;
+            border-bottom: 3px double #e0e0e0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        #question-counter {
+            text-align: center;
+            font-size: 1.5em;
+            color: #4682b4;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px dashed #4682b4;
+            border-radius: 8px;
+            background-color: #f0f8ff;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #c0c0c0;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #000080;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            font-size: 1em;
+        }
+        .option-label:hover {
+            background-color: #e6f7ff;
+            border-color: #008080;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 15px;
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        .option-label.selected {
+            border-color: #007bff;
+            background-color: #e0f0ff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            font-weight: bold;
+        }
+        .option-label.correct {
+            background-color: #d4edda !important;
+            border-color: #155724 !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .option-label.incorrect-user-choice {
+            background-color: #f8d7da !important;
+            border-color: #721c24 !important;
+            color: #721c24;
+            font-weight: bold;
+            background-image: linear-gradient(
+                -45deg,
+                #f8d7da 12.5%,
+                #f5c6cb 12.5%,
+                #f5c6cb 25%,
+                #f8d7da 25%,
+                #f8d7da 37.5%,
+                #f5c6cb 37.5%,
+                #f5c6cb 50%,
+                #f8d7da 50%,
+                #f8d7da 62.5%,
+                #f5c6cb 62.5%,
+                #f5c6cb 75%,
+                #f8d7da 75%,
+                #f8d7da 87.5%,
+                #f5c6cb 87.5%,
+                #f5c6cb 100%
+            );
+            background-size: 20px 20px;
+        }
+        .rationale {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 5px solid #008080;
+            background-color: #e0ffff;
+            border-radius: 6px;
+            font-style: italic;
+            display: none;
+            color: #4682b4;
+        }
+        #submit-area {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 2px dashed #008080;
+        }
+        #submit-btn {
+            padding: 15px 35px;
+            background-color: #008080;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #submit-btn:hover {
+            background-color: #009999;
+        }
+        #results-screen {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 30px;
+            border-top: 3px solid #008080;
+            display: none;
+        }
+        #results-screen h2 {
+            color: #008080;
+            margin-bottom: 30px;
+        }
+        #final-score {
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 1.5em;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .score-box {
+            padding: 20px 30px;
+            border: 3px solid #007bff;
+            border-radius: 12px;
+            background-color: #f0f8ff;
+        }
+        .score-box-green {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .score-value {
+            font-size: 2.8em;
+            font-weight: bold;
+            display: block;
+            color: #0056b3;
+        }
+        .score-value.green {
+            color: #28a745;
+        }
+        .nav-button {
+            padding: 10px 25px;
+            background-color: #4682b4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .nav-button:hover {
+            background-color: #5f9ea0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🩸 BÀI TẬP: CHUYỂN HÓA HEMOGLOBIN & VÀNG DA 🏥</h1>
+    
+    <div id="question-counter"></div>
+
+    <p style="text-align: center; font-style: italic; color: #6c757d;">(Đảm bảo click vào nút radio để chọn đáp án)</p>
+    
+    <div id="quiz-form">
+        </div>
+    
+    <div id="submit-area">
+        <button id="submit-btn" onclick="submitQuiz()">Nộp Bài & Xem Kết Quả</button>
+    </div>
+    
+    <div id="results-screen">
+        <h2>🎉 KẾT QUẢ ĐÁNH GIÁ 🎉</h2>
+        <div id="final-score"></div>
+        <button id="restart-btn" class="nav-button" onclick="location.reload()">Làm Lại</button>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu 50 câu hỏi CHUYỂN HÓA HEMOGLOBIN (Đã loại bỏ ^ và _)
+    const quizData = {
+        "questions": [
+            // --- PHẦN 1: CẤU TRÚC VÀ TỔNG HỢP HEMOGLOBIN (10 CÂU) ---
+            {
+                "questionNumber": 1,
+                "question": "Trong phân tử Hemoglobin (Hb), phần protein được gọi là gì?",
+                "answerOptions": [
+                    {"text": "Ferritin", "isCorrect": false, "rationale": "Ferritin là protein dự trữ sắt."},
+                    {"text": "Hem", "isCorrect": false, "rationale": "Hem là phần không phải protein."},
+                    {"text": "Globin", "isCorrect": true, "rationale": "Hb là protein tạp, gồm Globin (protein) và Hem (nhóm ngoại) (tham khảo tài liệu Chuyển hóa Hb trang 1)."},
+                    {"text": "Transferrin", "isCorrect": false, "rationale": "Transferrin là protein vận chuyển sắt."}
+                ]
+            },
+            {
+                "questionNumber": 2,
+                "question": "Nhóm ngoại Hem của Hb bao gồm nhân Proto-porphyrin kết hợp với ion kim loại nào?",
+                "answerOptions": [
+                    {"text": "Sắt hóa trị Fe³⁺", "isCorrect": false, "rationale": "Chỉ Fe²⁺ mới gắn O₂."},
+                    {"text": "Đồng (Cu²⁺)", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Sắt hóa trị Fe²⁺", "isCorrect": true, "rationale": "Hem là Proto-porphyrin kết hợp Fe²⁺ (tham khảo tài liệu Chuyển hóa Hb trang 1)."},
+                    {"text": "Kẽm (Zn²⁺)", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 3,
+                "question": "Các acid amin nào là nguyên liệu chính để tổng hợp nhân Porphyrin của Hem?",
+                "answerOptions": [
+                    {"text": "Alanin và Leucin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Glycin và Succinyl CoA.", "isCorrect": true, "rationale": "Glycin cùng với Succinyl CoA là nguyên liệu để tổng hợp Porphyrin (tham khảo tài liệu Chuyển hóa acid amin, trang 26)."},
+                    {"text": "Methionin và Serin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Lysin và Valin.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 4,
+                "question": "Trong Hb người trưởng thành (HbA), phần Globin được cấu tạo bởi mấy chuỗi Polypeptid và thuộc loại nào?",
+                "answerOptions": [
+                    {"text": "4 chuỗi: 2 α và 2 β.", "isCorrect": true, "rationale": "Phân tử Hb là tetramer (bốn dưới đơn vị), HbA có 2 chuỗi α và 2 chuỗi β (tham khảo tài liệu Chuyển hóa Hb trang 1)."},
+                    {"text": "2 chuỗi: 1 α và 1 β.", "isCorrect": false, "rationale": "Là monomer."},
+                    {"text": "4 chuỗi: 2 α và 2 δ.", "isCorrect": false, "rationale": "Là HbA₂."},
+                    {"text": "4 chuỗi: 2 α và 2 γ.", "isCorrect": false, "rationale": "Là HbF (thai nhi)."}
+                ]
+            },
+            {
+                "questionNumber": 5,
+                "question": "Sự oxy hóa Fe²⁺ thành Fe³⁺ trong Hem tạo ra Methemoglobin. Tình trạng này làm giảm khả năng vận chuyển O₂ vì:",
+                "answerOptions": [
+                    {"text": "Methemoglobin bị phá hủy nhanh chóng.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Fe³⁺ không có khả năng gắn O₂.", "isCorrect": true, "rationale": "Chỉ Fe²⁺ mới có khả năng gắn thuận nghịch với O₂ (tham khảo kiến thức Hóa Sinh cơ bản về Hb)."},
+                    {"text": "Methemoglobin gây tan máu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Fe³⁺ gắn CO chặt hơn O₂.", "isCorrect": false, "rationale": "CO gắn với Fe²⁺."}
+                ]
+            },
+            {
+                "questionNumber": 6,
+                "question": "Protein nào sau đây có nhiệm vụ vận chuyển sắt (Fe) trong máu đến các tế bào cần thiết, bao gồm cả các tế bào tạo Hem?",
+                "answerOptions": [
+                    {"text": "Ferritin", "isCorrect": false, "rationale": "Dự trữ sắt."},
+                    {"text": "Haptoglobin", "isCorrect": false, "rationale": "Gắn Hb tự do."},
+                    {"text": "Transferrin", "isCorrect": true, "rationale": "Transferrin là protein vận chuyển sắt (tham khảo kiến thức Hóa Sinh cơ bản)."},
+                    {"text": "Hemosiderin", "isCorrect": false, "rationale": "Dự trữ sắt không hòa tan."}
+                ]
+            },
+            {
+                "questionNumber": 7,
+                "question": "Trong bệnh Thalassemia, nguyên nhân chính của bệnh là do:",
+                "answerOptions": [
+                    {"text": "Đột biến làm thay thế Acid Amin trong chuỗi Globin (ví dụ: HbS).", "isCorrect": false, "rationale": "Đây là bệnh Hồng cầu Hình liềm."},
+                    {"text": "Thiếu hụt tổng hợp nhân Hem.", "isCorrect": false, "rationale": "Là bệnh Porphyrin."},
+                    {"text": "Giảm tốc độ tổng hợp một hoặc nhiều chuỗi Globin (α hoặc β).", "isCorrect": true, "rationale": "Thalassemia là bệnh rối loạn số lượng chuỗi Globin (tham khảo kiến thức Huyết Học/Di Truyền cơ bản)."},
+                    {"text": "Thoái hóa Hb quá mức.", "isCorrect": false, "rationale": "Không phải nguyên nhân chính."}
+                ]
+            },
+            {
+                "questionNumber": 8,
+                "question": "Sau khi thoái hóa Hem, Globin sẽ được phân giải thành các Acid Amin. Số phận của các Acid Amin này là gì?",
+                "answerOptions": [
+                    {"text": "Tất cả được đào thải qua nước tiểu.", "isCorrect": false, "rationale": "Chỉ Ure và Creatinin thải qua thận."},
+                    {"text": "Tất cả được dùng để tạo Glucoza mới (Gluconeogenesis).", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tái sử dụng để tổng hợp protein mới của cơ thể.", "isCorrect": true, "rationale": "Acid Amin được tái sử dụng vào bể Acid Amin chung (tham khảo kiến thức Hóa Sinh Acid Amin)."},
+                    {"text": "Chuyển thành Acid Béo.", "isCorrect": false, "rationale": "Chỉ một phần nhỏ."}
+                ]
+            },
+            {
+                "questionNumber": 9,
+                "question": "Enzyme nào xúc tác cho bước chuyển hóa Hem thành Biliverdin, bước đầu tiên của thoái hóa Hem?",
+                "answerOptions": [
+                    {"text": "Lactate Dehydrogenase.", "isCorrect": false, "rationale": "Không liên quan."},
+                    {"text": "Heme Oxygenase.", "isCorrect": true, "rationale": "Heme Oxygenase mở vòng porphyrin của Hem thành Biliverdin (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Biliverdin Reductase.", "isCorrect": false, "rationale": "Chuyển Biliverdin thành Bilirubin."},
+                    {"text": "UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Gắn Acid Glucuronic vào Bilirubin."}
+                ]
+            },
+            {
+                "questionNumber": 10,
+                "question": "Sản phẩm sắt (Fe) sau khi Hem được phân giải sẽ có số phận nào?",
+                "answerOptions": [
+                    {"text": "Thải toàn bộ qua phân.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Chuyển thành Fe³⁺ và được Transferrin vận chuyển để tái sử dụng.", "isCorrect": true, "rationale": "Sắt được tái sử dụng cho tổng hợp Hem mới hoặc được dự trữ dưới dạng Ferritin (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Liên hợp với Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Chuyển hóa thành Urobilinogen.", "isCorrect": false, "rationale": "Chỉ Bilirubin chuyển hóa thành Urobilinogen."}
+                ]
+            },
+            // --- PHẦN 2: THOÁI HÓA HEM VÀ BỆNH LÝ VÀNG DA TRƯỚC GAN (15 CÂU) ---
+            {
+                "questionNumber": 11,
+                "question": "Chất thoái hóa đầu tiên của Hem (trước khi tạo Bilirubin tự do) là Biliverdin. Biliverdin có màu gì?",
+                "answerOptions": [
+                    {"text": "Vàng.", "isCorrect": false, "rationale": "Màu của Bilirubin."},
+                    {"text": "Đỏ.", "isCorrect": false, "rationale": "Màu của Hb."},
+                    {"text": "Xanh lá cây.", "isCorrect": true, "rationale": "Biliverdin có màu xanh lá cây. Đây là nguyên nhân khiến vết bầm tím chuyển từ đỏ/tím sang xanh lá."},
+                    {"text": "Nâu.", "isCorrect": false, "rationale": "Màu của Stercobilin/Urobilin."}
+                ]
+            },
+            {
+                "questionNumber": 12,
+                "question": "Sau khi được tạo ra, Bilirubin tự do (gián tiếp) di chuyển trong máu bằng cách gắn với chất nào?",
+                "answerOptions": [
+                    {"text": "Globulin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Transferrin.", "isCorrect": false, "rationale": "Gắn sắt."},
+                    {"text": "Albumin.", "isCorrect": true, "rationale": "Bilirubin tự do không tan trong nước, phải gắn với Albumin để vận chuyển đến gan (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Lipoprotein.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 13,
+                "question": "Vì sao Bilirubin tự do (gián tiếp) không xuất hiện trong nước tiểu, ngay cả khi nồng độ của nó tăng rất cao trong máu?",
+                "answerOptions": [
+                    {"text": "Nó bị gan giữ lại hoàn toàn.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Nó bị Oxy hóa trước khi đến thận.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Nó gắn chặt với Albumin và không qua được màng lọc cầu thận.", "isCorrect": true, "rationale": "Bilirubin tự do gắn với Albumin nên không qua được màng lọc cầu thận (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Nó được thận chuyển hóa thành Acid Mật.", "isCorrect": false, "rationale": "Acid Mật ở gan."}
+                ]
+            },
+            {
+                "questionNumber": 14,
+                "question": "Trong vàng da trước gan (ví dụ: tan máu), chỉ số Bilirubin nào sau đây tăng cao chủ yếu trong máu?",
+                "answerOptions": [
+                    {"text": "Bilirubin toàn phần.", "isCorrect": false, "rationale": "Tăng cả 3 loại vàng da."},
+                    {"text": "Bilirubin liên hợp (trực tiếp).", "isCorrect": false, "rationale": "Tăng chủ yếu trong vàng da tại gan và sau gan."},
+                    {"text": "Bilirubin tự do (gián tiếp).", "isCorrect": true, "rationale": "Tan máu quá mức làm tăng sản xuất Bilirubin tự do, vượt quá khả năng liên hợp của gan (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Bilirubin tự do và liên hợp tăng bằng nhau.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 15,
+                "question": "Chất nào sau đây được tạo ra trong ruột từ Bilirubin liên hợp nhờ Vi khuẩn Ruột?",
+                "answerOptions": [
+                    {"text": "Bilirubin tự do.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Biliverdin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Urobilinogen và Stercobilinogen.", "isCorrect": true, "rationale": "Bilirubin liên hợp xuống ruột, bị Vi khuẩn Ruột chuyển hóa thành Urobilinogen và Stercobilinogen (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Acid Mật.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 16,
+                "question": "Trong vàng da trước gan (tan máu), nồng độ Urobilinogen trong nước tiểu và Stercobilinogen trong phân sẽ thay đổi như thế nào?",
+                "answerOptions": [
+                    {"text": "Cả hai đều giảm.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng Urobilinogen niệu và Stercobilinogen phân.", "isCorrect": true, "rationale": "Tăng Bilirubin tự do → Gan liên hợp nhiều → Tăng Bilirubin xuống ruột → Tăng tạo Urobilinogen và Stercobilinogen (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Tăng Urobilinogen niệu nhưng giảm Stercobilinogen phân.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Cả hai đều bình thường.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 17,
+                "question": "Đặc điểm nào sau đây là ĐÚNG về Bilirubin liên hợp (trực tiếp)?",
+                "answerOptions": [
+                    {"text": "Tan trong Lipid.", "isCorrect": false, "rationale": "Là Bilirubin tự do."},
+                    {"text": "Không được lọc qua thận.", "isCorrect": false, "rationale": "Có thể được lọc (khi tăng)."},
+                    {"text": "Đã được gắn Acid Glucuronic và tan trong nước.", "isCorrect": true, "rationale": "Bilirubin liên hợp tan trong nước, không cần Albumin (tham khảo kiến thức Hóa Sinh cơ bản về chuyển hóa Bilirubin)."},
+                    {"text": "Là chất độc thần kinh chính.", "isCorrect": false, "rationale": "Là Bilirubin tự do."}
+                ]
+            },
+            {
+                "questionNumber": 18,
+                "question": "Enzyme nào ở gan chịu trách nhiệm liên hợp Bilirubin tự do với Acid Glucuronic?",
+                "answerOptions": [
+                    {"text": "Glutamate Dehydrogenase.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "UDP-Glucuronyltransferase.", "isCorrect": true, "rationale": "Enzyme này xúc tác phản ứng Liên Hợp Bilirubin ở gan (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Transaminase.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Heme Oxygenase.", "isCorrect": false, "rationale": "Chuyển Hem → Biliverdin."}
+                ]
+            },
+            {
+                "questionNumber": 19,
+                "question": "Trong Hội chứng Gilbert (rối loạn di truyền lành tính), bệnh nhân bị tăng nhẹ Bilirubin tự do là do:",
+                "answerOptions": [
+                    {"text": "Tăng phá hủy Hồng cầu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm nhẹ hoạt tính UDP-Glucuronyltransferase.", "isCorrect": true, "rationale": "Gilbert là do giảm hoạt tính UDP-Glucuronyltransferase, làm Bilirubin tự do không được liên hợp kịp thời."},
+                    {"text": "Tắc nghẽn ống mật.", "isCorrect": false, "rationale": "Là vàng da sau gan."},
+                    {"text": "Gan tăng tổng hợp Bilirubin.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 20,
+                "question": "Vàng da nhân (Kernicterus) ở trẻ sơ sinh là do Bilirubin tự do tích lũy và gây độc cho Não. Điều này xảy ra vì:",
+                "answerOptions": [
+                    {"text": "Bilirubin liên hợp xuyên qua hàng rào Máu - Não dễ dàng.", "isCorrect": false, "rationale": "Là Bilirubin tự do."},
+                    {"text": "Trẻ sơ sinh thiếu Albumin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Bilirubin tự do tan trong Lipid và có thể vượt qua hàng rào Máu - Não chưa hoàn thiện.", "isCorrect": true, "rationale": "Bilirubin tự do là chất độc thần kinh (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Trẻ sơ sinh không có UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Có nhưng hoạt động yếu."}
+                ]
+            },
+            {
+                "questionNumber": 21,
+                "question": "Trong tình trạng tan máu cấp tính, màu sắc phân của bệnh nhân thường sẽ:",
+                "answerOptions": [
+                    {"text": "Nhạt màu (phân bạc màu).", "isCorrect": false, "rationale": "Là vàng da sau gan."},
+                    {"text": "Đậm màu hơn bình thường.", "isCorrect": true, "rationale": "Tăng Stercobilinogen → Stercobilin làm phân đậm màu hơn."},
+                    {"text": "Không thay đổi.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Có màu đỏ.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 22,
+                "question": "Tình trạng nào sau đây KHÔNG gây ra vàng da trước gan?",
+                "answerOptions": [
+                    {"text": "Tan máu miễn dịch.", "isCorrect": false, "rationale": "Gây vàng da trước gan."},
+                    {"text": "Thiếu G6PD (hồng cầu dễ vỡ).", "isCorrect": false, "rationale": "Gây vàng da trước gan."},
+                    {"text": "Tắc ống mật chủ do sỏi.", "isCorrect": true, "rationale": "Gây vàng da sau gan (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Bệnh Hồng cầu Hình liềm.", "isCorrect": false, "rationale": "Gây vàng da trước gan."}
+                ]
+            },
+            {
+                "questionNumber": 23,
+                "question": "Trong vàng da trước gan, nồng độ Bilirubin toàn phần trong máu thường:",
+                "answerOptions": [
+                    {"text": "Tăng chủ yếu do Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng nhẹ đến trung bình, chủ yếu do Bilirubin tự do.", "isCorrect": true, "rationale": "Gan vẫn hoạt động, nhưng lượng Bilirubin tự do quá nhiều (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Rất cao, chủ yếu do Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm xuống dưới mức bình thường.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 24,
+                "question": "Haptoglobin là một protein trong máu có vai trò gì liên quan đến Hb thoái hóa?",
+                "answerOptions": [
+                    {"text": "Vận chuyển sắt tự do.", "isCorrect": false, "rationale": "Transferrin."},
+                    {"text": "Gắn Hemoglobin tự do (Hb tự do) để ngăn ngừa mất Sắt qua thận.", "isCorrect": true, "rationale": "Sau tan máu nội mạch, Haptoglobin gắn Hb tự do."},
+                    {"text": "Liên hợp Bilirubin ở gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tham gia quá trình Sản xuất Hồng cầu.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 25,
+                "question": "Nếu Haptoglobin giảm thấp trong máu, đó là dấu hiệu gợi ý tình trạng nào?",
+                "answerOptions": [
+                    {"text": "Tăng tổng hợp Protein.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tan máu nội mạch (ví dụ: vàng da trước gan).", "isCorrect": true, "rationale": "Khi tan máu xảy ra, Haptoglobin bị tiêu thụ để gắn với Hb tự do, làm nồng độ Haptoglobin trong máu giảm."},
+                    {"text": "Suy thận.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tắc mật.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+
+            // --- PHẦN 3: VÀNG DA TẠI GAN VÀ SAU GAN (25 CÂU) ---
+            {
+                "questionNumber": 26,
+                "question": "Trong Vàng da tại gan do Viêm Gan Virus cấp, đặc điểm thay đổi Bilirubin trong máu là gì?",
+                "answerOptions": [
+                    {"text": "Chỉ tăng Bilirubin tự do.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Chỉ tăng Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng Bilirubin toàn phần, cả Bilirubin tự do và Bilirubin liên hợp đều tăng.", "isCorrect": true, "rationale": "Tế bào gan bị tổn thương làm giảm khả năng liên hợp (→ tăng Bilirubin tự do) và chèn ép vi mao mật (→ tăng Bilirubin liên hợp) (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Bilirubin không thay đổi.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 27,
+                "question": "Lý do Bilirubin liên hợp tăng trong máu ở Vàng da tại gan là gì?",
+                "answerOptions": [
+                    {"text": "Tăng sản xuất quá mức Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tổn thương tế bào gan làm giảm khả năng Thải Bilirubin liên hợp vào ống mật.", "isCorrect": true, "rationale": "Viêm, phù nề, hoặc Xơ Gan chèn ép vi mao mật làm Bilirubin liên hợp thoát vào máu (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Tăng khả năng gắn Albumin của Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng hoạt tính UDP-Glucuronyltransferase.", "isCorrect": false, "rationale": "Ngược lại, thường bị giảm."}
+                ]
+            },
+            {
+                "questionNumber": 28,
+                "question": "Trong Vàng da tại gan, Bilirubin có xuất hiện trong nước tiểu hay không? Nếu có thì là loại nào?",
+                "answerOptions": [
+                    {"text": "Có, Bilirubin tự do.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Không, vì thận không lọc Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Có, Bilirubin liên hợp (trực tiếp).", "isCorrect": true, "rationale": "Do Bilirubin liên hợp tan trong nước, nó được lọc qua thận và có mặt trong nước tiểu (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Có, cả hai loại Bilirubin đều có.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 29,
+                "question": "Trong Vàng da sau gan (tắc mật), nguyên nhân chính là gì?",
+                "answerOptions": [
+                    {"text": "Tan máu quá mức.", "isCorrect": false, "rationale": "Là vàng da trước gan."},
+                    {"text": "Tổn thương tế bào gan.", "isCorrect": false, "rationale": "Là vàng da tại gan."},
+                    {"text": "Tắc nghẽn ống mật chủ do Sỏi hoặc U.", "isCorrect": true, "rationale": "Tắc nghẽn ống mật cản trở Bilirubin liên hợp xuống ruột (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Thiếu Haptoglobin.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 30,
+                "question": "Trong Vàng da sau gan, chỉ số Bilirubin nào sau đây tăng cao chủ yếu trong máu (giả sử chức năng gan bình thường)?",
+                "answerOptions": [
+                    {"text": "Bilirubin tự do (gián tiếp).", "isCorrect": false, "rationale": "Gan vẫn Liên Hợp tốt."},
+                    {"text": "Bilirubin liên hợp (trực tiếp).", "isCorrect": true, "rationale": "Gan Liên Hợp Bilirubin tốt, nhưng Tắc Mật làm Bilirubin liên hợp ứ lại và thoát vào máu (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Bilirubin toàn phần.", "isCorrect": false, "rationale": "Tăng cả 3 loại vàng da."},
+                    {"text": "Không có Bilirubin tăng.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 31,
+                "question": "Một bệnh nhân bị Tắc Mật Hoàn Toàn (Vàng da sau gan), phân của họ sẽ có màu gì?",
+                "answerOptions": [
+                    {"text": "Đậm màu.", "isCorrect": false, "rationale": "Là vàng da trước gan."},
+                    {"text": "Bình thường.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Bạc màu (nhạt màu).", "isCorrect": true, "rationale": "Không có Bilirubin xuống ruột → Không có Stercobilinogen → Không có Stercobilin tạo màu phân (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Xanh lá cây.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 32,
+                "question": "Trong Vàng da sau gan (Tắc Mật), sự thay đổi Urobilinogen trong nước tiểu là gì?",
+                "answerOptions": [
+                    {"text": "Tăng rất cao.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Bình thường.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm hoặc không có.", "isCorrect": true, "rationale": "Do Bilirubin không xuống ruột, không có nguyên liệu để Vi khuẩn Ruột tạo Urobilinogen (tham khảo tài liệu Chuyển hóa Hb trang 13)."},
+                    {"text": "Chỉ tăng khi có viêm gan kèm theo.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 33,
+                "question": "Sắc tố mật (Bilirubin liên hợp) trong nước tiểu thường là dấu hiệu của loại Vàng da nào?",
+                "answerOptions": [
+                    {"text": "Vàng da trước gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vàng da tại gan và Vàng da sau gan.", "isCorrect": true, "rationale": "Chỉ Bilirubin liên hợp tan trong nước mới xuất hiện trong nước tiểu, xảy ra khi Bilirubin liên hợp tăng trong máu."},
+                    {"text": "Vàng da sơ sinh sinh lý.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Luôn luôn có Sắc tố mật trong nước tiểu.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 34,
+                "question": "Trong Vàng da tại gan, AST và ALT thường tăng cao. Điều này phản ánh điều gì?",
+                "answerOptions": [
+                    {"text": "Tắc nghẽn ống mật.", "isCorrect": false, "rationale": "Phản ánh ALP/GGT."},
+                    {"text": "Sự Tan máu.", "isCorrect": false, "rationale": "Phản ánh LDH/Bilirubin tự do."},
+                    {"text": "Sự Hoại tử tế bào Gan cấp tính.", "isCorrect": true, "rationale": "Transaminase là enzyme nội bào, tăng cao trong máu khi tế bào gan bị tổn thương, là đặc điểm của vàng da tại gan."},
+                    {"text": "Suy Thận.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 35,
+                "question": "Sự tăng ALP (Alkaline Phosphatase) và GGT (Gamma-GT) là dấu hiệu gợi ý mạnh cho loại Vàng da nào?",
+                "answerOptions": [
+                    {"text": "Vàng da trước gan (Tan máu).", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vàng da tại gan (Viêm Gan).", "isCorrect": false, "rationale": "Chủ yếu tăng Transaminase."},
+                    {"text": "Vàng da sau gan (Tắc Mật).", "isCorrect": true, "rationale": "ALP và GGT là enzyme phản ánh Tắc Mật (Ứ Mật) (tham khảo kiến thức Hóa Sinh Enzyme chẩn đoán)."},
+                    {"text": "Vàng da do Hội chứng Gilbert.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 36,
+                "question": "Trong vàng da do Tắc Mật kéo dài, chỉ số nào sau đây có thể giảm trong máu?",
+                "answerOptions": [
+                    {"text": "Bilirubin liên hợp.", "isCorrect": false, "rationale": "Tăng cao."},
+                    {"text": "Vitamin K.", "isCorrect": true, "rationale": "Tắc mật làm giảm Hấp thu Lipid và Vitamin tan trong dầu (A, D, E, K), dẫn đến thiếu Vitamin K và rối loạn đông máu."},
+                    {"text": "ALT và AST.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Cholesterol.", "isCorrect": false, "rationale": "Thường tăng."}
+                ]
+            },
+            {
+                "questionNumber": 37,
+                "question": "Điều nào sau đây là ĐÚNG khi so sánh Bilirubin tự do và Bilirubin liên hợp?",
+                "answerOptions": [
+                    {"text": "Bilirubin tự do được định lượng bằng phản ứng trực tiếp.", "isCorrect": false, "rationale": "Ngược lại."},
+                    {"text": "Bilirubin liên hợp được tạo ra từ Biliverdin.", "isCorrect": false, "rationale": "Là Bilirubin tự do."},
+                    {"text": "Bilirubin liên hợp là Bilirubin đã được thải ra khỏi gan.", "isCorrect": false, "rationale": "Chưa thải."},
+                    {"text": "Bilirubin tự do là Bilirubin gián tiếp, cần tăng tốc phản ứng bằng chất hoạt hóa.", "isCorrect": true, "rationale": "Bilirubin tự do phản ứng gián tiếp trong Phản ứng Diazo (tham khảo kiến thức Hóa Sinh Thực Hành)."}
+                ]
+            },
+            {
+                "questionNumber": 38,
+                "question": "Sản phẩm Urobilin và Stercobilin tạo màu cho Nước Tiểu và Phân lần lượt được Oxy hóa từ chất nào?",
+                "answerOptions": [
+                    {"text": "Biliverdin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Bilirubin liên hợp.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Urobilinogen và Stercobilinogen.", "isCorrect": true, "rationale": "Urobilinogen → Urobilin (niệu), Stercobilinogen → Stercobilin (phân) dưới tác dụng Oxy hóa không khí (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Acid Béo.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 39,
+                "question": "Phân biệt Vàng da tại gan và Vàng da sau gan trong giai đoạn đầu Viêm gan có thể dựa vào:",
+                "answerOptions": [
+                    {"text": "Tỷ lệ Bilirubin tự do (Vàng da tại gan tăng cao).", "isCorrect": false, "rationale": "Cả hai đều tăng Bilirubin liên hợp."},
+                    {"text": "Tỷ lệ tăng AST/ALT (thường rất cao trong Viêm gan cấp).", "isCorrect": true, "rationale": "Sự tăng vọt Transaminase đặc trưng cho tổn thương Tế Bào Gan (Vàng da tại gan), khác với Tắc Mật (Vàng da sau gan) (tham khảo kiến thức Hóa Sinh Enzyme chẩn đoán)."},
+                    {"text": "Mức độ Vàng da.", "isCorrect": false, "rationale": "Không tin cậy."},
+                    {"text": "Màu sắc Nước tiểu (luôn có Sắc Tố Mật ở cả hai).", "isCorrect": false, "rationale": "Không phân biệt được."}
+                ]
+            },
+            {
+                "questionNumber": 40,
+                "question": "Nếu Bilirubin liên hợp tăng cao, có thể dự đoán màu sắc nước tiểu sẽ là:",
+                "answerOptions": [
+                    {"text": "Nhạt màu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Màu vàng đậm hoặc đỏ/nâu sẫm.", "isCorrect": true, "rationale": "Do sự hiện diện của Bilirubin liên hợp (Sắc Tố Mật) → Nước tiểu sẫm màu."},
+                    {"text": "Không màu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Màu xanh.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 41,
+                "question": "Urobilinogen được hấp thu từ ruột vào Máu Cửa sẽ có số phận nào sau đây (Chu trình gan - ruột)?",
+                "answerOptions": [
+                    {"text": "Tất cả được thải qua phân.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tất cả được thải qua Thận.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Phần lớn được Tái Hấp Thu bởi Gan và thải lại vào Mật, một phần nhỏ thải qua Thận (Urobilinogen niệu).", "isCorrect": true, "rationale": "Đây là Chu Trình Gan - Ruột (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Chuyển hóa thành Acid Mật.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 42,
+                "question": "Bệnh nhân Vàng da tại gan thường có Urobilinogen niệu tăng. Lý do chính là gì?",
+                "answerOptions": [
+                    {"text": "Gan tăng tổng hợp Urobilinogen.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Gan giảm khả năng Tái Hấp Thu Urobilinogen từ Máu Cửa để thải lại vào Mật.", "isCorrect": true, "rationale": "Do Tổn Thương Tế Bào Gan (tham khảo tài liệu Hóa Sinh Hb Vàng da tại gan)"},
+                    {"text": "Tăng sản xuất Urobilinogen trong ruột.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng thải Protein qua Nước tiểu.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 43,
+                "question": "Trong Hội chứng Crigler-Najjar (một rối loạn di truyền hiếm gặp), bệnh nhân thiếu hoàn toàn hoặc gần như hoàn toàn enzyme UDP-Glucuronyltransferase. Triệu chứng chính là gì?",
+                "answerOptions": [
+                    {"text": "Tăng Bilirubin liên hợp và Tắc Mật.", "isCorrect": false, "rationale": "Ngược lại."},
+                    {"text": "Tăng Bilirubin tự do rất cao và nguy cơ Vàng da nhân.", "isCorrect": true, "rationale": "Thiếu enzyme Liên Hợp → Bilirubin tự do tích lũy."},
+                    {"text": "Giảm sắt trong máu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Thiếu máu Hồng cầu nhỏ.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 44,
+                "question": "Sự tăng cao Cholesterol và Lipoprotein (đặc biệt LDL) thường gặp trong loại Vàng da nào?",
+                "answerOptions": [
+                    {"text": "Vàng da trước gan.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vàng da sơ sinh.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Vàng da sau gan (Tắc Mật kéo dài).", "isCorrect": true, "rationale": "Tắc Mật làm giảm thải Acid Mật (được tổng hợp từ Cholesterol), dẫn đến tăng Cholesterol trong máu."},
+                    {"text": "Vàng da do Hội chứng Gilbert.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 45,
+                "question": "Sự thoái hóa 1 Hồng cầu già thải ra lượng Bilirubin tự do khoảng bao nhiêu?",
+                "answerOptions": [
+                    {"text": "Khoảng 100 mg Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Khoảng 10 mg Bilirubin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Thoái hóa 1 gam Hb cho 35 mg Bilirubin (tham khảo kiến thức Hóa Sinh Hb).", "isCorrect": true, "rationale": "Đây là con số cơ bản trong sinh lý Hóa Sinh Hb."},
+                    {"text": "Khoảng 5 mg Bilirubin.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 46,
+                "question": "Trong vàng da tại gan do Xơ Gan, nguyên nhân gây tăng Bilirubin liên hợp là gì?",
+                "answerOptions": [
+                    {"text": "Tăng Liên Hợp quá mức.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tổ chức xơ phát triển chèn ép vào các vi mao mật.", "isCorrect": true, "rationale": "Đây là một trong những cơ chế Ứ Mật trong Xơ Gan (tham khảo tài liệu Hóa Sinh Hb Vàng da trong gan)"},
+                    {"text": "Giảm tổng hợp Albumin.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Tăng Sắt máu.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 47,
+                "question": "Chẩn đoán phân biệt vàng da trước gan và sau gan dựa vào xét nghiệm Urobilinogen niệu như thế nào?",
+                "answerOptions": [
+                    {"text": "Trước gan: Urobilinogen niệu tăng / Sau gan: Urobilinogen niệu tăng", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Trước gan: Urobilinogen niệu giảm / Sau gan: Urobilinogen niệu tăng", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Trước gan: Urobilinogen niệu tăng / Sau gan: Urobilinogen niệu giảm hoặc âm tính", "isCorrect": true, "rationale": "Trước gan (Tan máu) → Tăng Urobilinogen → Thải qua thận tăng. Sau gan (Tắc mật) → Giảm/không có Urobilinogen tạo ra → Giảm/âm tính (tham khảo tài liệu Hóa Sinh Hb trang 13)."},
+                    {"text": "Trước gan: Urobilinogen niệu giảm / Sau gan: Urobilinogen niệu giảm hoặc âm tính", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 48,
+                "question": "Sự hiện diện của Bilirubin (Sắc Tố Mật) trong Nước Tiểu có ý nghĩa gì?",
+                "answerOptions": [
+                    {"text": "Là dấu hiệu của Tan máu.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Chứng tỏ Bilirubin liên hợp đã tăng trong máu và được Lọc qua Thận.", "isCorrect": true, "rationale": "Chỉ Bilirubin liên hợp tan trong nước mới qua được Thận (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "Chứng tỏ Bilirubin tự do đã tăng quá cao.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Là dấu hiệu hoàn toàn bình thường.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            },
+            {
+                "questionNumber": 49,
+                "question": "Sự khác biệt chính giữa Hb người lớn (HbA) và Hb thai nhi (HbF) là gì?",
+                "answerOptions": [
+                    {"text": "HbF có Fe³⁺ thay vì Fe²⁺.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "HbF không có nhân Hem.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "HbA có chuỗi β, HbF có chuỗi γ.", "isCorrect": true, "rationale": "HbA là α₂β₂, HbF là α₂γ₂ (tham khảo kiến thức Hóa Sinh Hb)."},
+                    {"text": "HbF gắn O₂ kém hơn HbA.", "isCorrect": false, "rationale": "Ngược lại."}
+                ]
+            },
+            {
+                "questionNumber": 50,
+                "question": "Trong tắc ống mật do U Đầu Tụy (Vàng da sau gan), khả năng Hấp thu Lipid và Vitamin tan trong dầu (A, D, E, K) sẽ:",
+                "answerOptions": [
+                    {"text": "Tăng lên do Bilirubin tích lũy.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Không thay đổi.", "isCorrect": false, "rationale": "Không đúng."},
+                    {"text": "Giảm xuống do Thiếu Acid Mật xuống Ruột để Nhũ Tương Hóa Lipid.", "isCorrect": true, "rationale": "Acid Mật cần thiết cho tiêu hóa/hấp thu Lipid và Vitamin tan trong dầu (tham khảo kiến thức Hóa Sinh Lipid)."},
+                    {"text": "Chỉ giảm hấp thu Protein.", "isCorrect": false, "rationale": "Không đúng."}
+                ]
+            }
+        ]
+    };
+
+    const totalQuestions = quizData.questions.length;
+    let userAnswers = new Array(totalQuestions).fill(null);
+
+    const quizFormEl = document.getElementById('quiz-form');
+    const resultsScreenEl = document.getElementById('results-screen');
+    const submitAreaEl = document.getElementById('submit-area');
+    const finalScoreEl = document.getElementById('final-score');
+    const questionCounterEl = document.getElementById('question-counter');
+
+    /**
+     * Hàm sanitizeMath: Sửa lỗi hiển thị ký tự.
+     * Vì đã cập nhật quizData để dùng ký tự Unicode, hàm này chỉ cần xử lý chung.
+     */
+    function sanitizeMath(text) {
+        // Thay thế các thuật ngữ chung để nhất quán
+        let sanitized = text.replace(/Hb/g, 'Hemoglobin (Hb)');
+        sanitized = sanitized.replace(/Fe2+/g, 'Fe²⁺');
+        sanitized = sanitized.replace(/Fe3+/g, 'Fe³⁺');
+        sanitized = sanitized.replace(/O2/g, 'O₂');
+        sanitized = sanitized.replace(/UDP-/g, 'UDP-');
+        sanitized = sanitized.replace(/G6PD/g, 'G6PD');
+        
+        // Loại bỏ các ký tự thừa nếu lỡ sót
+        sanitized = sanitized.replace(/\\/g, '');
+        sanitized = sanitized.replace(/\$/g, '');
+        sanitized = sanitized.replace(/{/g, ''); 
+        sanitized = sanitized.replace(/}/g, '');
+        
+        return sanitized;
+    }
+
+    /**
+     * Khởi tạo giao diện bằng cách render tất cả câu hỏi
+     */
+    function renderQuiz() {
+        questionCounterEl.textContent = `✅ ĐÃ TẢI THÀNH CÔNG: ${totalQuestions} CÂU HỎI CHUYỂN HÓA HEMOGLOBIN. Vui lòng kiểm tra.`;
+
+        quizData.questions.forEach((q, qIndex) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.id = `q-${qIndex}`;
+
+            // 1. Question Text
+            const questionTextEl = document.createElement('div');
+            questionTextEl.className = 'question-text';
+            // Sử dụng innerHTML để hiển thị ký tự Unicode (α, β, Fe²⁺, O₂)
+            questionTextEl.innerHTML = `${q.questionNumber}. ${sanitizeMath(q.question)}`;
+            block.appendChild(questionTextEl);
+
+            // 2. Options
+            q.answerOptions.forEach((option, oIndex) => {
+                const optionId = `q${qIndex}-o${oIndex}`;
+                
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question-${qIndex}`;
+                input.id = optionId;
+                input.value = oIndex;
+                
+                // Sử dụng sự kiện 'change' trên input để đảm bảo hoạt động
+                input.onchange = (e) => selectOption(qIndex, oIndex, label);
+                
+                label.appendChild(input);
+                
+                // Sử dụng innerHTML cho các ký tự Unicode
+                const optionSpan = document.createElement('span');
+                optionSpan.innerHTML = sanitizeMath(option.text);
+                label.appendChild(optionSpan);
+                
+                block.appendChild(label);
+            });
+
+            // 3. Rationale (Ban đầu ẩn)
+            const rationaleEl = document.createElement('div');
+            rationaleEl.className = 'rationale';
+            rationaleEl.id = `rationale-${qIndex}`;
+            
+            const correctOption = q.answerOptions.find(opt => opt.isCorrect);
+            // Sử dụng innerHTML cho các ký tự Unicode
+            rationaleEl.innerHTML = `<strong>💡 Giải thích:</strong> ${sanitizeMath(correctOption.rationale)}`;
+            block.appendChild(rationaleEl);
+
+            quizFormEl.appendChild(block);
+        });
+    }
+
+    /**
+     * Xử lý khi người dùng chọn một đáp án
+     */
+    function selectOption(qIndex, oIndex, selectedLabel) {
+        // Cập nhật mảng đáp án
+        userAnswers[qIndex] = oIndex;
+
+        // Cập nhật trạng thái "selected" trên UI
+        const questionBlock = document.getElementById(`q-${qIndex}`);
+        questionBlock.querySelectorAll('.option-label').forEach(label => {
+            label.classList.remove('selected');
+        });
+        selectedLabel.classList.add('selected');
+    }
+
+    /**
+     * Chấm điểm và hiển thị kết quả
+     */
+    function submitQuiz() {
+        let correctCount = 0;
+        
+        // 1. Duyệt qua từng câu hỏi để chấm điểm và hiển thị feedback
+        quizData.questions.forEach((q, qIndex) => {
+            const questionBlock = document.getElementById(`q-${qIndex}`);
+            const rationaleEl = document.getElementById(`rationale-${qIndex}`);
+            const optionLabels = questionBlock.querySelectorAll('.option-label');
+            const userChoiceIndex = userAnswers[qIndex];
+            
+            // Xóa trạng thái chọn (selected) cũ
+            questionBlock.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('selected');
+            });
+
+            // Ẩn radio button và vô hiệu hóa input
+            questionBlock.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.disabled = true;
+            });
+            
+            let isCorrect = false;
+
+            // Chấm điểm
+            if (userChoiceIndex !== null) {
+                const selectedOption = q.answerOptions[userChoiceIndex];
+                if (selectedOption && selectedOption.isCorrect) {
+                    correctCount++;
+                    isCorrect = true;
+                }
+            }
+
+            // Hiển thị feedback chi tiết và giải thích
+            q.answerOptions.forEach((option, oIndex) => {
+                const label = optionLabels[oIndex];
+
+                if (option.isCorrect) {
+                    label.classList.add('correct'); // Đánh dấu đáp án ĐÚNG (màu xanh lá)
+                } 
+                
+                // Nếu người dùng chọn OIndex và đáp án đó là SAI (hoặc người dùng không chọn đúng)
+                if (oIndex === userChoiceIndex && !option.isCorrect) {
+                    label.classList.add('incorrect-user-choice'); // Đánh dấu đáp án SAI của người dùng (màu đỏ)
+                }
+            });
+            
+            // Hiển thị giải thích
+            rationaleEl.style.display = 'block';
+        });
+
+        // 2. Tính điểm và hiển thị tổng kết
+        const score10Scale = ((correctCount / totalQuestions) * 10).toFixed(2);
+        
+        finalScoreEl.innerHTML = 
+            `<div class="score-box">
+                Số câu đúng: 
+                <span class="score-value">${correctCount} / ${totalQuestions}</span>
+            </div>
+            <div class="score-box score-box-green">
+                Điểm theo thang 10: 
+                <span class="score-value green">${score10Scale}</span>
+            </div>`;
+
+        // 3. Ẩn form và hiển thị kết quả
+        submitAreaEl.style.display = 'none';
+        resultsScreenEl.style.display = 'flex';
+        resultsScreenEl.style.flexDirection = 'column';
+
+        // 4. Cuộn lên đầu trang kết quả
+        resultsScreenEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Khởi động bài quiz
+    function initQuiz() {
+        renderQuiz();
+    }
+
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>
